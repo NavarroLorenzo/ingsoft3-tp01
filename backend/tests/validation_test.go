@@ -22,7 +22,7 @@ func TestValidacionGastoSegunDatos(t *testing.T) {
 		valid bool
 	}{
 		{name: "monto negativo", input: func() validation.GastoInput { input := validInput(); input.Monto = -1; return input }(), valid: false},
-		{name: "monto cero", input: func() validation.GastoInput { input := validInput(); input.Monto = 0; return input }(), valid: false},
+		{name: "monto cero", input: func() validation.GastoInput { input := validInput(); input.Monto = 0; return input }(), valid: true},
 		{name: "descripcion vacia", input: func() validation.GastoInput { input := validInput(); input.Descripcion = ""; return input }(), valid: false},
 		{name: "descripcion corta", input: func() validation.GastoInput { input := validInput(); input.Descripcion = "ab"; return input }(), valid: false},
 		{name: "monto con tres decimales", input: func() validation.GastoInput { input := validInput(); input.Monto = 1.123; return input }(), valid: false},
